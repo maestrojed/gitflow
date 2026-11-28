@@ -20,6 +20,8 @@ const year = new Date().getFullYear();
       <a href="/resources/">Resources</a>
       <a href="/sponsor/">Sponsor</a>
       <a href="/about/">About</a>
+      <a href="/privacy/">Privacy</a>
+      <button type="button" class="linklike" onclick="window.gfShowConsent && window.gfShowConsent()">Cookie settings</button>
     </div>
   </div>
   <div class="container legal">
@@ -32,6 +34,8 @@ const year = new Date().getFullYear();
   h4 { color: var(--paper); margin: 0 0 .6rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
   .cols a:not(.logo) { display: block; color: var(--slate); text-decoration: none; padding: .15rem 0; }
   .cols a:not(.logo):hover { color: var(--paper); }
+  .linklike { display: block; background: none; border: 0; padding: .15rem 0; font: inherit; color: var(--slate); cursor: pointer; text-align: left; }
+  .linklike:hover { color: var(--paper); }
   .legal { border-top: 1px solid #1f2a42; margin-top: 2rem; padding-top: 1.25rem; font-size: .8rem; }
   @media (max-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } .cols > :first-child { grid-column: 1 / -1; } }
 </style>

@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Privacy policy" eyebrow="Legal" lede="What we collect, why, and how to control it." description="GitFlow privacy policy: analytics, cookies and your choices.">
+  <p><em>Last updated: November 28, 2026</em></p>
+
+  <h2>The short version</h2>
+  <p>GitFlow is a free educational site. There are no accounts. We don't sell your data. With your consent, we use Google Analytics to see which pages are useful.</p>
+
+  <h2>Analytics</h2>
+  <p>We use Google Tag Manager to load <strong>Google Analytics 4</strong>. If you click <strong>Accept</strong>, Google Analytics sets first-party cookies (named <code>_ga</code> and <code>_ga_*</code>). These measure page views, scrolling, outbound link clicks and similar usage, and give us approximate location (country/city) and device type. Google processes this data on our behalf; see <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+  <p>If you click <strong>Decline</strong>, or haven't chosen yet, no analytics cookies are set. We use Google Consent Mode, so Google may still receive basic, cookieless signals (for example, that a page loaded). These don't identify you across visits.</p>
+
+  <h2>Your choice</h2>
+  <p>We store your choice in your browser's local storage under the key <code>gf-consent</code>. You can change it at any time:</p>
+  <p><button type="button" class="btn btn-primary" onclick="window.gfShowConsent && window.gfShowConsent()">Change cookie settings</button></p>
+  <p>Browser features such as private browsing, blocking third-party scripts, or <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a> also prevent analytics.</p>
+
+  <h2>Advertising and sponsors</h2>
+  <p>Any sponsor placements are clearly labelled. We don't currently use advertising cookies. If that changes, we'll update this page and ask for your consent first.</p>
+
+  <h2>Email newsletter</h2>
+  <p>If you subscribe, your email address is stored by our newsletter provider and used only to send the newsletter. Every email has an unsubscribe link.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or data requests: <a href="mailto:hello@gitflow.com">hello@gitflow.com</a>.</p>
+</Page>
+<style>
+  button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 650; }
+</style>

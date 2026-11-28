@@ -1,0 +1,67 @@
+---
+// Consent banner for Google Consent Mode v2.
+// The consent *default* (everything denied) is set in Base.astro before GTM loads.
+// This banner records the visitor's choice and sends a consent *update*.
+---
+<div id="consent" class="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>
+    We'd like to use analytics cookies (Google Analytics) to learn which tutorials help most.
+    No advertising cookies. <a href="/privacy/">Privacy policy</a>
+  </p>
+  <div class="actions">
+    <button type="button" class="btn decline" data-consent="denied">Decline</button>
+    <button type="button" class="btn btn-primary" data-consent="granted">Accept</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'gf-consent';
+    var el = document.getElementById('consent');
+    function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function clearGaCookies() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (/^_ga/.test(name) || name === '_gid') {
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        }
+      });
+    }
+    function choose(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+      if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: value });
+      if (value === 'denied') clearGaCookies();
+      if (window.dataLayer) window.dataLayer.push({ event: 'consent_' + value });
+      el.hidden = true;
+    }
+    el.addEventListener('click', function (e) {
+      var v = e.target && e.target.getAttribute && e.target.getAttribute('data-consent');
+      if (v) choose(v);
+    });
+    window.gfShowConsent = function () { el.hidden = false; el.querySelector('[data-consent="granted"]').focus(); };
+    if (!read()) el.hidden = false;
+  })();
+</script>
+
+<style>
+  .consent {
+    position: fixed; z-index: 100; left: 1rem; right: 1rem; bottom: 1rem;
+    max-width: 640px; margin: 0 auto;
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--ink); color: var(--slate);
+    border: 1px solid #33415f; border-radius: 14px;
+    padding: 1rem 1.1rem; box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; }
+  .consent a { color: var(--flow); }
+  .actions { display: flex; gap: .5rem; flex-shrink: 0; }
+  .consent button { cursor: pointer; font: inherit; font-weight: 650; padding: .55rem .95rem; }
+  .decline { background: transparent; border: 1px solid #33415f; color: var(--paper); }
+  .decline:hover { background: var(--ink-3); }
+  @media (max-width: 560px) { .consent { flex-direction: column; align-items: stretch; } .actions > * { flex: 1; justify-content: center; } }
+</style>
