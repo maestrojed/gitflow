@@ -1,0 +1,42 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Compare Git workflows" eyebrow="Choose" lede="Gitflow, GitHub Flow, trunk-based development and GitLab Flow. What each one is, who it suits, and how to choose." description="Gitflow vs GitHub Flow vs trunk-based development vs GitLab Flow: a practical comparison table and guide to choosing a Git branching strategy.">
+  <table>
+    <thead><tr><th></th><th>Gitflow</th><th>GitHub Flow</th><th>Trunk-based</th><th>GitLab Flow</th></tr></thead>
+    <tbody>
+      <tr><th>Long-lived branches</th><td><code>main</code>, <code>develop</code></td><td><code>main</code></td><td><code>main</code> (trunk)</td><td><code>main</code> + environment or release branches</td></tr>
+      <tr><th>Short-lived branches</th><td>feature, release, hotfix</td><td>feature</td><td>very short feature (≤ 1–2 days) or none</td><td>feature</td></tr>
+      <tr><th>Release = </th><td>a tagged version</td><td>a deploy of <code>main</code></td><td>a deploy of trunk</td><td>promotion through environments</td></tr>
+      <tr><th>Ceremony</th><td>High</td><td>Low</td><td>Lowest (needs discipline)</td><td>Medium</td></tr>
+      <tr><th>Needs</th><td>Release manager habits</td><td>CI + quick reviews</td><td>Strong CI, feature flags</td><td>Defined environments</td></tr>
+      <tr><th>Best for</th><td>Apps, libraries, on-prem</td><td>SaaS & web apps</td><td>Fast, experienced teams</td><td>Staged deployments, regulated envs</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="gitflow">Gitflow</h2>
+  <p>Separate branches for features, releases and hotfixes, with <code>develop</code> as the integration branch. Structured and predictable. <a href="/what-is-gitflow/">Full explanation →</a></p>
+
+  <h2 id="github-flow">GitHub Flow</h2>
+  <p>One rule: <code>main</code> is always deployable. Branch from <code>main</code>, open a pull request, get review and green CI, merge, deploy. No <code>develop</code>, no release branches.</p>
+  <pre><code>git switch -c fix-signup main
+# commit, push, open PR → review → merge → deploy</code></pre>
+
+  <h2 id="trunk-based">Trunk-based development</h2>
+  <p>Everyone integrates into the trunk (<code>main</code>) at least daily, either directly or through tiny branches that live for hours. Unfinished work hides behind <strong>feature flags</strong>, not branches. This needs excellent automated tests, but it nearly removes merge pain.</p>
+
+  <h2 id="gitlab-flow">GitLab Flow</h2>
+  <p>GitHub Flow plus branches that reflect where code is deployed (for example <code>main → staging → production</code>), or release branches like <code>2-3-stable</code> for versioned software. Changes flow "downstream" by merging or cherry-picking.</p>
+
+  <h2>How to choose</h2>
+  <ol>
+    <li><strong>Do users install a version?</strong> (mobile, desktop, library, on-prem) → <a href="/what-is-gitflow/">Gitflow</a>, or GitLab Flow with release branches.</li>
+    <li><strong>Do you deploy a web app whenever something merges?</strong> → GitHub Flow.</li>
+    <li><strong>Is CI strong, are feature flags in place, and do you want to merge many times a day?</strong> → Trunk-based.</li>
+    <li><strong>Must code pass through staging or pre-prod before production?</strong> → GitLab Flow (environment branches).</li>
+  </ol>
+  <blockquote><p>Start simple. It's easier to add a release branch when you need one than to remove ceremony your team has grown used to.</p></blockquote>
+</Page>
+<style>
+  table th:first-child { white-space: nowrap; }
+</style>

@@ -1,0 +1,33 @@
+---
+// One ad/sponsor unit. Priority: direct sponsor > ad network > house ad.
+import { site } from '../site.config';
+const { sponsor, ads } = site;
+---
+<aside class="ad" aria-label="Sponsor">
+  {sponsor ? (
+    <a href={sponsor.url} rel="sponsored noopener" target="_blank" class="direct">
+      {sponsor.logo && <img src={sponsor.logo} alt="" width="40" height="40" />}
+      <span><strong>{sponsor.name}</strong> — {sponsor.blurb}</span>
+      <small>Sponsor</small>
+    </a>
+  ) : ads.provider === 'carbon' && ads.carbonServe ? (
+    <script async type="text/javascript" src={`//cdn.carbonads.com/carbon.js?serve=${ads.carbonServe}&placement=${ads.carbonPlacement}&format=cover`} id="_carbonads_js"></script>
+  ) : ads.provider === 'ethicalads' && ads.ethicalAdsPublisher ? (
+    <>
+      <div data-ea-publisher={ads.ethicalAdsPublisher} data-ea-type="image"></div>
+      <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
+    </>
+  ) : (
+    <a href="/sponsor/" class="house">
+      <span><strong>Reach developers learning Git.</strong> Sponsor GitFlow.</span>
+      <small>Advertise</small>
+    </a>
+  )}
+</aside>
+<style>
+  .ad { margin: 1.5rem 0; }
+  .direct, .house { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); text-decoration: none; font-size: .9rem; }
+  .direct:hover, .house:hover { border-color: var(--flow); }
+  small { margin-left: auto; font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+  strong { color: var(--text); }
+</style>

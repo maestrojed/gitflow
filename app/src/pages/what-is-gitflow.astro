@@ -1,0 +1,63 @@
+---
+import Page from '../layouts/Page.astro';
+import GitflowDiagram from '../components/GitflowDiagram.astro';
+---
+<Page title="What is Gitflow?" eyebrow="The model" lede="A branching model for Git with two permanent branches and three kinds of short-lived ones. It's built for software that ships in versioned releases." description="Gitflow explained: main, develop, feature, release and hotfix branches, with a diagram, pros and cons, and when to use it.">
+  <p><strong>Gitflow</strong> is a Git branching model first described by Vincent Driessen in 2010 in <a href="https://nvie.com/posts/a-successful-git-branching-model/">"A successful Git branching model"</a>. It gives every kind of work its own kind of branch, so new features, release preparation and urgent production fixes never get in each other's way.</p>
+
+  <GitflowDiagram />
+
+  <h2>The five branch types</h2>
+  <table>
+    <thead><tr><th>Branch</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code style="color:var(--b-main)">main</code></td><td>Always matches production. Every commit here is a release and gets a version tag.</td></tr>
+      <tr><td><code style="color:var(--b-develop)">develop</code></td><td>The integration branch. Finished features land here; it holds what will be in the <em>next</em> release.</td></tr>
+      <tr><td><code style="color:var(--b-feature)">feature/*</code></td><td>One branch per feature, from <code>develop</code>, merged back into <code>develop</code>.</td></tr>
+      <tr><td><code style="color:var(--b-release)">release/*</code></td><td>Freezes a version for final testing and version bumps. Merged into <code>main</code> (tagged) and back into <code>develop</code>.</td></tr>
+      <tr><td><code style="color:var(--b-hotfix)">hotfix/*</code></td><td>Urgent production fixes, from <code>main</code>. Merged into <code>main</code> (tagged) and <code>develop</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How a release happens</h2>
+  <ol>
+    <li>Developers branch <code>feature/*</code> off <code>develop</code> and open pull requests back into it.</li>
+    <li>When <code>develop</code> holds enough for a release, someone cuts <code>release/1.2.0</code>.</li>
+    <li>The release branch gets only bug fixes, version bumps and changelog updates. Feature work continues on <code>develop</code> in parallel.</li>
+    <li>The release merges into <code>main</code> and gets tagged <code>v1.2.0</code>. It also merges back into <code>develop</code>.</li>
+    <li>If production breaks, a <code>hotfix/1.2.1</code> branches from <code>main</code>, then merges into <code>main</code> and <code>develop</code>.</li>
+  </ol>
+  <p>See every command in <a href="/tutorials/04-gitflow-step-by-step/">The Gitflow workflow, step by step</a> or the <a href="/cheatsheet/">cheat sheet</a>.</p>
+
+  <h2>Pros and cons</h2>
+  <div class="pc">
+    <div>
+      <h3>Strengths</h3>
+      <ul>
+        <li>Clear rules: everyone knows where work goes.</li>
+        <li>Several versions can be stabilised and supported at once.</li>
+        <li><code>main</code> is always releasable and fully tagged.</li>
+        <li>Fits release trains, app-store reviews and customer-installed software.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Weaknesses</h3>
+      <ul>
+        <li>More branches, more merges, more ceremony.</li>
+        <li>Long-lived feature branches drift and cause painful merges.</li>
+        <li>Slows teams that deploy continuously.</li>
+        <li>Release and hotfix branches have to be merged twice; forgetting one loses fixes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Is Gitflow still a good idea?</h2>
+  <p>It depends on how you ship. In 2020 Driessen added a note to his original post: for web apps that are continuously delivered, a simpler workflow like GitHub Flow is often a better fit. Gitflow remains a strong choice when you ship <strong>explicitly versioned software</strong>, or when you must support more than one version in the wild.</p>
+  <blockquote><p><strong>Rule of thumb:</strong> if "release" means pressing deploy, use something simpler. If "release" means a version number your users install, Gitflow earns its keep.</p></blockquote>
+  <p><a href="/workflows/">Compare Gitflow with GitHub Flow, trunk-based development and GitLab Flow →</a></p>
+</Page>
+<style>
+  .pc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .pc h3 { margin-top: .5rem; }
+  @media (max-width: 640px) { .pc { grid-template-columns: 1fr; } }
+</style>

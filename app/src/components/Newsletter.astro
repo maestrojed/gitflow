@@ -1,0 +1,28 @@
+---
+import { site } from '../site.config';
+const enabled = Boolean(site.newsletter.action);
+---
+<section class="news">
+  <div>
+    <h2>One Git tip a week</h2>
+    <p>Short, practical, no spam. Get the free printable Gitflow cheat sheet when you join.</p>
+  </div>
+  {enabled ? (
+    <form action={site.newsletter.action} method="post" target="_blank">
+      <label class="skip" for="nl-email">Email</label>
+      <input id="nl-email" type="email" name="email" placeholder="you@example.com" required />
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+  ) : (
+    <p class="soon">Newsletter launching soon.</p>
+  )}
+</section>
+<style>
+  .news { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: center; background: var(--ink); color: var(--paper); border-radius: 16px; padding: 2rem; margin: 3rem 0; }
+  .news h2 { margin: 0 0 .3rem; }
+  .news p { margin: 0; color: var(--slate); }
+  form { display: flex; gap: .5rem; }
+  input { flex: 1; min-width: 0; padding: .7rem .9rem; border-radius: 10px; border: 1px solid #33415f; background: var(--ink-2); color: var(--paper); font: inherit; }
+  .soon { font-family: var(--font-mono); font-size: .9rem; }
+  @media (max-width: 720px) { .news { grid-template-columns: 1fr; } }
+</style>

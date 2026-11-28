@@ -1,0 +1,25 @@
+---
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+const { title, description, eyebrow, lede } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class="page-head">
+    <div class="container">
+      {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+    </div>
+  </div>
+  <div class="container body">
+    <article class="prose"><slot /></article>
+    <aside class="rail"><AdSlot /></aside>
+  </div>
+</Base>
+<style>
+  .page-head { background: var(--ink); color: var(--paper); padding: 3.5rem 0 3rem; }
+  .page-head .lede { color: var(--slate); margin-bottom: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3rem; padding-top: 2.5rem; }
+  .rail { position: sticky; top: 90px; align-self: start; }
+  @media (max-width: 960px) { .body { grid-template-columns: minmax(0, 1fr); } .rail { position: static; } }
+</style>

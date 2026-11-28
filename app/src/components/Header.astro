@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/what-is-gitflow/', label: 'Gitflow' },
+  { href: '/workflows/', label: 'Workflows' },
+  { href: '/tutorials/', label: 'Tutorials' },
+  { href: '/cheatsheet/', label: 'Cheat sheet' },
+  { href: '/resources/', label: 'Resources' },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <Logo />
+    <nav aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { background: var(--ink); border-bottom: 1px solid #1f2a42; position: sticky; top: 0; z-index: 50; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; flex-wrap: wrap; }
+  nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+  nav a { white-space: nowrap; color: var(--slate); text-decoration: none; font-weight: 550; font-size: .95rem; padding: .4rem .7rem; border-radius: 8px; }
+  nav a:hover { color: var(--paper); background: var(--ink-3); }
+  nav a[aria-current] { color: var(--paper); background: var(--ink-3); }
+  @media (max-width: 640px) { .bar { padding-top: .6rem; padding-bottom: .6rem; } nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; } }
+</style>

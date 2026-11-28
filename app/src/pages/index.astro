@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import GitflowDiagram from '../components/GitflowDiagram.astro';
+import Newsletter from '../components/Newsletter.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+
+const tutorials = (await getCollection('tutorials')).sort((a, b) => a.data.order - b.data.order);
+
+const workflows = [
+  { name: 'Gitflow', color: 'var(--b-develop)', best: 'Versioned releases: apps, libraries, on-prem software', href: '/what-is-gitflow/' },
+  { name: 'GitHub Flow', color: 'var(--b-feature)', best: 'Web apps that deploy from main many times a day', href: '/workflows/#github-flow' },
+  { name: 'Trunk-based', color: 'var(--b-main)', best: 'High-trust teams with strong CI and feature flags', href: '/workflows/#trunk-based' },
+  { name: 'GitLab Flow', color: 'var(--b-release)', best: 'Teams promoting builds through staging → production', href: '/workflows/#gitlab-flow' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">gitflow.com</div>
+        <h1>Git workflows,<br /><span>explained.</span></h1>
+        <p class="lede">Learn the Gitflow branching model, see how it compares to GitHub Flow and trunk-based development, and get hands-on with step-by-step Git tutorials.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="/what-is-gitflow/">What is Gitflow? →</a>
+          <a class="btn btn-ghost" href="/tutorials/">Start the tutorials</a>
+        </div>
+      </div>
+    </div>
+    <div class="container diagram"><GitflowDiagram /></div>
+  </section>
+
+  <section class="section container">
+    <div class="eyebrow">Pick your flow</div>
+    <h2 class="h2">Four workflows, one question: how does your team ship?</h2>
+    <div class="grid">
+      {workflows.map((w) => (
+        <a class="card wf" href={w.href} style={`--c:${w.color}`}>
+          <h3>{w.name}</h3>
+          <p>{w.best}</p>
+        </a>
+      ))}
+    </div>
+    <p><a href="/workflows/">Compare them side by side →</a></p>
+  </section>
+
+  <section class="section-tight container">
+    <div class="eyebrow">Tutorials</div>
+    <h2 class="h2">From first commit to tagged release</h2>
+    <div class="grid">
+      {tutorials.map((t) => (
+        <a class="card" href={`/tutorials/${t.id}/`}>
+          <span class={`tag tag-${t.data.level}`}>{t.data.level}</span>
+          <h3>{t.data.title}</h3>
+          <p>{t.data.description}</p>
+        </a>
+      ))}
+      <a class="card cheat" href="/cheatsheet/">
+        <span class="tag tag-beginner">reference</span>
+        <h3>The Gitflow cheat sheet</h3>
+        <p>Every command for features, releases and hotfixes on one page.</p>
+      </a>
+    </div>
+    <AdSlot />
+    <Newsletter />
+  </section>
+</Base>
+
+<style>
+  .hero { background: radial-gradient(1200px 500px at 80% -10%, #16304a 0%, transparent 60%), var(--ink); color: var(--paper); padding: 4.5rem 0 3.5rem; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: .4rem 0 1rem; }
+  .hero h1 span { color: var(--flow); }
+  .hero .lede { color: var(--slate); }
+  .ctas { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .diagram { margin-top: 3rem; }
+  .h2 { margin-top: .3rem; margin-bottom: 1.5rem; }
+  .wf { border-top: 4px solid var(--c); }
+  .cheat { background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--flow) 10%, var(--surface))); }
+</style>

@@ -1,0 +1,24 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getCollection } from 'astro:content';
+const tutorials = (await getCollection('tutorials')).sort((a, b) => a.data.order - b.data.order);
+---
+<Page title="Git tutorials" eyebrow="Learn" lede="Short, hands-on lessons, in order. Every command is copy-pasteable." description="Step-by-step Git tutorials: setup, commits, branching, Gitflow, rebase vs merge, undoing mistakes and pull requests.">
+  <ol class="list">
+    {tutorials.map((t) => (
+      <li>
+        <a href={`/tutorials/${t.id}/`}>{t.data.title}</a>
+        <div class="meta"><span class={`tag tag-${t.data.level}`}>{t.data.level}</span> · {t.data.minutes} min</div>
+        <p>{t.data.description}</p>
+      </li>
+    ))}
+  </ol>
+</Page>
+<style>
+  .list { padding-left: 1.2rem; }
+  .list li { margin-bottom: 1.6rem; }
+  .list li::marker { color: var(--flow); font-weight: 700; font-family: var(--font-mono); }
+  .list a { font-weight: 700; font-size: 1.15rem; }
+  .meta { font-size: .85rem; color: var(--muted); margin: .25rem 0; }
+  .list p { margin: 0; color: var(--muted); }
+</style>

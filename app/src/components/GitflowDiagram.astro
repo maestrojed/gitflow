@@ -1,0 +1,66 @@
+---
+// The classic Gitflow model, drawn as a horizontal timeline in the brand's branch colours.
+const Y = { main: 40, hotfix: 100, release: 160, develop: 220, feature: 290 };
+const C = { main: '#4C7DFF', hotfix: '#F2545B', release: '#F5A524', develop: '#9B6BFF', feature: '#12B886' };
+const lanes = [
+  ['main', 'main'], ['hotfix', 'hotfix/*'], ['release', 'release/*'], ['develop', 'develop'], ['feature', 'feature/*'],
+] as const;
+// cubic curve from (x1,y1) to (x2,y2)
+const curve = (x1: number, y1: number, x2: number, y2: number) => {
+  const m = (x2 - x1) / 2;
+  return `M${x1} ${y1}C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}`;
+};
+const commits: [keyof typeof Y, number][] = [
+  ['main', 60], ['main', 320], ['main', 720],
+  ['hotfix', 230],
+  ['develop', 130], ['develop', 350], ['develop', 460], ['develop', 790],
+  ['feature', 200], ['feature', 290], ['feature', 380],
+  ['release', 560], ['release', 640],
+];
+const tags: [number, string][] = [[60, 'v1.0'], [320, 'v1.0.1'], [720, 'v1.1']];
+---
+<figure class="gf">
+  <div class="gf-scroll"><svg viewBox="0 0 960 330" role="img" aria-labelledby="gf-title gf-desc">
+    <title id="gf-title">The Gitflow branching model</title>
+    <desc id="gf-desc">main holds tagged releases. develop branches from main. A feature branch comes off develop and merges back. A release branch comes off develop, then merges into main (tagged v1.1) and back into develop. A hotfix branch comes off main, then merges into main (v1.0.1) and develop.</desc>
+    <g font-family="var(--font-mono)" font-size="13" font-weight="600">
+      {lanes.map(([k, label]) => (
+        <text x="0" y={Y[k] + 4} fill={C[k]}>{label}</text>
+      ))}
+    </g>
+    <g transform="translate(90 0)" fill="none" stroke-width="5" stroke-linecap="round">
+      {/* lanes */}
+      <path d={`M20 ${Y.main}H860`} stroke={C.main} />
+      <path d={`${curve(60, Y.main, 120, Y.develop)}H860`} stroke={C.develop} />
+      <path d={`${curve(60, Y.main, 140, Y.hotfix)}H230`} stroke={C.hotfix} />
+      <path d={curve(230, Y.hotfix, 320, Y.main)} stroke={C.hotfix} />
+      <path d={curve(230, Y.hotfix, 350, Y.develop)} stroke={C.hotfix} stroke-dasharray="2 9" />
+      <path d={`${curve(130, Y.develop, 190, Y.feature)}H380`} stroke={C.feature} />
+      <path d={curve(380, Y.feature, 460, Y.develop)} stroke={C.feature} />
+      <path d={`${curve(460, Y.develop, 530, Y.release)}H640`} stroke={C.release} />
+      <path d={curve(640, Y.release, 720, Y.main)} stroke={C.release} />
+      <path d={curve(640, Y.release, 790, Y.develop)} stroke={C.release} stroke-dasharray="2 9" />
+      {/* commits */}
+      {commits.map(([k, x]) => (
+        <circle cx={x} cy={Y[k]} r="8" fill="var(--gf-bg)" stroke={C[k]} stroke-width="4" />
+      ))}
+      {/* tags */}
+      <g font-family="var(--font-mono)" font-size="12" font-weight="700" stroke="none">
+        {tags.map(([x, t]) => (
+          <g>
+            <rect x={x - 26} y={Y.main - 34} width="52" height="20" rx="10" fill={C.main} />
+            <text x={x} y={Y.main - 20} text-anchor="middle" fill="#fff">{t}</text>
+          </g>
+        ))}
+      </g>
+    </g>
+  </svg></div>
+  <figcaption>Time flows left to right. Solid lines are branches; dotted lines are "merge back" so <code>develop</code> gets the fix too.</figcaption>
+</figure>
+<style>
+  .gf { --gf-bg: var(--ink); margin: 0; background: var(--ink); border: 1px solid #26324d; border-radius: 16px; padding: 2.2rem 1.5rem 1rem; }
+  .gf-scroll { overflow-x: auto; }
+  .gf svg { display: block; width: 100%; min-width: 620px; height: auto; overflow: visible; }
+  figcaption { color: var(--slate); font-size: .85rem; margin-top: .75rem; }
+  figcaption code { background: var(--ink-3); color: var(--paper); }
+</style>

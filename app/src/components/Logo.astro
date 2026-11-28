@@ -1,0 +1,18 @@
+---
+const { size = 32 } = Astro.props;
+---
+<a href="/" class="logo" aria-label="GitFlow home">
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="#0E1525" stroke="#26324d" stroke-width="2"/>
+    <path d="M22 12V52" stroke="#4C7DFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 18C22 28 42 22 42 32C42 42 22 36 22 46" fill="none" stroke="#12B886" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="22" cy="14" r="5" fill="#0E1525" stroke="#4C7DFF" stroke-width="4"/>
+    <circle cx="42" cy="32" r="5" fill="#0E1525" stroke="#12B886" stroke-width="4"/>
+    <circle cx="22" cy="50" r="5" fill="#0E1525" stroke="#4C7DFF" stroke-width="4"/>
+  </svg>
+  <span>git<b>flow</b></span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: #f7f8fb; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.04em; }
+  .logo b { color: #12b886; font-weight: 800; }
+</style>

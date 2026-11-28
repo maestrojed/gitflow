@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="container cols">
+    <div>
+      <Logo size={28} />
+      <p>Git workflows, explained.</p>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <a href="/what-is-gitflow/">What is Gitflow?</a>
+      <a href="/workflows/">Compare workflows</a>
+      <a href="/tutorials/">Tutorials</a>
+      <a href="/cheatsheet/">Cheat sheet</a>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <a href="/resources/">Resources</a>
+      <a href="/sponsor/">Sponsor</a>
+      <a href="/about/">About</a>
+    </div>
+  </div>
+  <div class="container legal">
+    © {year} GitFlow. An independent educational site, not affiliated with the Git project or Software Freedom Conservancy. Git is a trademark of Software Freedom Conservancy.
+  </div>
+</footer>
+<style>
+  footer { background: var(--ink); color: var(--slate); margin-top: 4rem; padding: 3rem 0 2rem; font-size: .92rem; }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+  h4 { color: var(--paper); margin: 0 0 .6rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+  .cols a:not(.logo) { display: block; color: var(--slate); text-decoration: none; padding: .15rem 0; }
+  .cols a:not(.logo):hover { color: var(--paper); }
+  .legal { border-top: 1px solid #1f2a42; margin-top: 2rem; padding-top: 1.25rem; font-size: .8rem; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } .cols > :first-child { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0E1525"/>
+  <g fill="none" stroke-width="10" stroke-linecap="round" opacity="0.9">
+    <path d="M0 470H1200" stroke="#4C7DFF"/>
+    <path d="M140 470C220 470 220 540 300 540H620C700 540 700 470 780 470" stroke="#12B886"/>
+    <path d="M460 470C540 470 540 400 620 400H900C980 400 980 470 1060 470" stroke="#F5A524"/>
+  </g>
+  <g stroke-width="8" fill="#0E1525">
+    <circle cx="140" cy="470" r="14" stroke="#4C7DFF"/><circle cx="400" cy="540" r="14" stroke="#12B886"/>
+    <circle cx="540" cy="540" r="14" stroke="#12B886"/><circle cx="780" cy="470" r="14" stroke="#4C7DFF"/>
+    <circle cx="720" cy="400" r="14" stroke="#F5A524"/><circle cx="1060" cy="470" r="14" stroke="#4C7DFF"/>
+  </g>
+  <text x="80" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="120" font-weight="800" letter-spacing="-4" fill="#F7F8FB">git<tspan fill="#12B886">flow</tspan></text>
+  <text x="84" y="280" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="40" fill="#A9B3C7">Git workflows, explained. Tutorials, diagrams &amp; cheat sheets.</text>
+</svg>

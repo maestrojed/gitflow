@@ -1,0 +1,67 @@
+---
+import Page from '../layouts/Page.astro';
+const sections = [
+  { title: 'Setup', color: 'var(--b-main)', rows: [
+    ['git switch -c develop main', 'Create develop from main'],
+    ['git push -u origin develop', 'Publish develop'],
+    ['git flow init -d', 'git-flow extension: initialise with defaults'],
+  ]},
+  { title: 'Feature', color: 'var(--b-feature)', rows: [
+    ['git switch -c feature/x develop', 'Start a feature'],
+    ['git switch develop', 'Go back to develop…'],
+    ['git merge --no-ff feature/x', '…and merge the feature'],
+    ['git branch -d feature/x', 'Delete the finished branch'],
+    ['git flow feature start x / finish x', 'Same, with git-flow'],
+  ]},
+  { title: 'Release', color: 'var(--b-release)', rows: [
+    ['git switch -c release/1.2.0 develop', 'Cut a release'],
+    ['git switch main && git merge --no-ff release/1.2.0', 'Ship it to main'],
+    ['git tag -a v1.2.0 -m "Release 1.2.0"', 'Tag the version'],
+    ['git switch develop && git merge --no-ff release/1.2.0', 'Merge fixes back'],
+    ['git push origin main develop --tags', 'Publish everything'],
+    ['git flow release start 1.2.0 / finish 1.2.0', 'Same, with git-flow'],
+  ]},
+  { title: 'Hotfix', color: 'var(--b-hotfix)', rows: [
+    ['git switch -c hotfix/1.2.1 main', 'Branch from production'],
+    ['git switch main && git merge --no-ff hotfix/1.2.1', 'Ship the fix'],
+    ['git tag -a v1.2.1 -m "Hotfix 1.2.1"', 'Tag it'],
+    ['git switch develop && git merge --no-ff hotfix/1.2.1', 'Merge into develop (or the open release)'],
+    ['git flow hotfix start 1.2.1 / finish 1.2.1', 'Same, with git-flow'],
+  ]},
+  { title: 'Everyday', color: 'var(--b-develop)', rows: [
+    ['git status', 'What changed?'],
+    ['git add -p', 'Stage changes hunk by hunk'],
+    ['git commit -m "msg"', 'Commit'],
+    ['git log --oneline --graph --all', 'See the branch graph'],
+    ['git fetch --prune', 'Update remote branches; drop deleted ones'],
+    ['git rebase develop', 'Update your feature branch'],
+    ['git push --force-with-lease', 'Safe force-push after a rebase'],
+    ['git restore <file>', 'Discard local edits'],
+    ['git revert <hash>', 'Undo a pushed commit safely'],
+    ['git reflog', 'Find "lost" commits'],
+  ]},
+];
+---
+<Page title="Gitflow cheat sheet" eyebrow="Reference" lede="Every Gitflow command on one page: plain Git and the git-flow extension." description="Gitflow cheat sheet: commands for feature, release and hotfix branches, with plain git and git-flow equivalents.">
+  <div class="sheet">
+    {sections.map((s) => (
+      <section style={`--c:${s.color}`}>
+        <h2>{s.title}</h2>
+        <dl>
+          {s.rows.map(([cmd, what]) => (<><dt><code>{cmd}</code></dt><dd>{what}</dd></>))}
+        </dl>
+      </section>
+    ))}
+  </div>
+  <p class="print"><button class="btn btn-primary" onclick="window.print()">Print / save as PDF</button></p>
+</Page>
+<style>
+  .sheet section { border-left: 4px solid var(--c); padding-left: 1rem; margin-bottom: 2rem; }
+  .sheet h2 { margin: 0 0 .6rem; color: var(--c); font-size: 1.2rem; }
+  dl { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr; gap: .45rem 1rem; margin: 0; }
+  dt code { white-space: normal; word-break: break-word; }
+  dd { margin: 0; color: var(--muted); font-size: .92rem; }
+  .print button { border: 0; cursor: pointer; font: inherit; font-weight: 650; }
+  @media (max-width: 640px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: .5rem; } }
+  @media print { :global(header), :global(footer), :global(.rail), .print, :global(.page-head) { display: none !important; } }
+</style>

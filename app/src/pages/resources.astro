@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+// Curated external links. Mark affiliate links with `affiliate: true` so they get rel="sponsored".
+const groups = [
+  { title: 'The original sources', links: [
+    { name: 'A successful Git branching model', url: 'https://nvie.com/posts/a-successful-git-branching-model/', note: 'Vincent Driessen’s 2010 post that introduced Gitflow (with its 2020 note).' },
+    { name: 'Pro Git (free book)', url: 'https://git-scm.com/book/en/v2', note: 'The definitive Git book, free online.' },
+    { name: 'Git reference documentation', url: 'https://git-scm.com/docs', note: 'Official manual pages for every command.' },
+  ]},
+  { title: 'Workflows', links: [
+    { name: 'GitHub Flow', url: 'https://docs.github.com/en/get-started/using-github/github-flow', note: 'GitHub’s own description of its lightweight flow.' },
+    { name: 'Trunk Based Development', url: 'https://trunkbaseddevelopment.com/', note: 'The reference site for trunk-based practices.' },
+    { name: 'GitLab Flow', url: 'https://docs.gitlab.com/ee/topics/gitlab_flow.html', note: 'Environment and release branches, GitLab style.' },
+  ]},
+  { title: 'Practice', links: [
+    { name: 'Learn Git Branching', url: 'https://learngitbranching.js.org/', note: 'Interactive visual exercises in your browser.' },
+    { name: 'Oh Shit, Git!?!', url: 'https://ohshitgit.com/', note: 'Plain-English fixes for common mistakes.' },
+  ]},
+  { title: 'Tools', links: [
+    { name: 'git-flow-next', url: 'https://github.com/gittower/git-flow-next', note: 'A modern, maintained implementation of the git-flow CLI.' },
+    { name: 'git-flow (AVH Edition)', url: 'https://github.com/petervanderdoes/gitflow-avh', note: 'Long-popular fork of the original git-flow extension.' },
+  ]},
+];
+---
+<Page title="Git resources" eyebrow="Further reading" lede="The best Git and workflow resources on the web, hand-picked." description="Curated Git resources: the original Gitflow post, Pro Git, workflow guides, interactive practice and git-flow tools.">
+  {groups.map((g) => (
+    <>
+      <h2>{g.title}</h2>
+      <ul class="links">
+        {g.links.map((l: any) => (
+          <li>
+            <a href={l.url} rel={l.affiliate ? 'sponsored noopener' : 'noopener'} target="_blank">{l.name}</a>
+            <span>{l.note}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</Page>
+<style>
+  .links { list-style: none; padding: 0; }
+  .links li { padding: .7rem 0; border-bottom: 1px solid var(--border); }
+  .links a { font-weight: 650; display: block; }
+  .links span { color: var(--muted); font-size: .93rem; }
+</style>

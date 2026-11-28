@@ -1,0 +1,4 @@
+{ "name": "GitFlow", "short_name": "GitFlow", "icons": [
+  { "src": "/gitflow-icon-192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "/gitflow-icon-512.png", "sizes": "512x512", "type": "image/png" }
+], "theme_color": "#0E1525", "background_color": "#0E1525", "display": "standalone" }

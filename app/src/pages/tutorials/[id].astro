@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('tutorials')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, prev: all[i - 1], next: all[i + 1] } }));
+}
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Page title={d.title} description={d.description} eyebrow={`Tutorial ${d.order} · ${d.level} · ${d.minutes} min`} lede={d.description}>
+  <Content />
+  <nav class="pager" aria-label="Tutorial navigation">
+    {prev ? <a href={`/tutorials/${prev.id}/`}>← {prev.data.title}</a> : <span />}
+    {next && <a class="next" href={`/tutorials/${next.id}/`}>{next.data.title} →</a>}
+  </nav>
+  <Newsletter />
+</Page>
+<style>
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .pager a { font-weight: 650; text-decoration: none; }
+  .next { text-align: right; margin-left: auto; }
+</style>
