@@ -21,6 +21,10 @@ export const site = {
     action: '',
   },
 
+  // Google Tag Manager container. It already fires the GA4 tag (G-6Y26QR4F0H),
+  // so do NOT also add gtag.js for that ID here, or every pageview is counted twice.
+  googleTagManagerId: 'GTM-MHQPPRBP',
+
   // Privacy-friendly analytics, e.g. Plausible: 'gitflow.com'
   plausibleDomain: '',
 };
