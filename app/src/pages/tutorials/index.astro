@@ -3,7 +3,7 @@ import Page from '../../layouts/Page.astro';
 import { getCollection } from 'astro:content';
 const tutorials = (await getCollection('tutorials')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Page title="Git tutorials" eyebrow="Learn" lede="Short, hands-on lessons, in order. Every command is copy-pasteable." description="Step-by-step Git tutorials: setup, commits, branching, Gitflow, rebase vs merge, undoing mistakes and pull requests.">
+<Page title="Git tutorials" eyebrow="Learn" lede="Short, hands-on lessons, in order. Every command is copy-pasteable." metaTitle="Git Tutorials: Step-by-Step Lessons from Setup to Gitflow" description="Free step-by-step Git tutorials: install and configure Git, commits, branching and merging, the Gitflow workflow, rebase vs merge, undoing mistakes and PRs.">
   <ol class="list">
     {tutorials.map((t) => (
       <li>

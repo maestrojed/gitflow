@@ -1,9 +1,12 @@
 ---
 title: Remotes and pull requests
 description: Clone, fetch, pull and push, then open a pull request. How Git workflows play out on GitHub and GitLab.
+seoTitle: "Git Remotes and Pull Requests Explained"
+seoDescription: "Clone, fetch, pull and push with Git remotes, then open a pull request. Plus what GitHub's merge, squash and rebase buttons actually do."
 level: beginner
 order: 7
 minutes: 12
+published: 2026-11-28
 updated: 2026-11-28
 ---
 

@@ -1,9 +1,12 @@
 ---
 title: Undoing things in Git
 description: restore, reset, revert and reflog. Pick the right undo for the situation and recover "lost" work.
+seoTitle: "How to Undo in Git: restore, reset, revert & reflog"
+seoDescription: "Undo almost anything in Git: discard edits, unstage files, amend commits, reset vs revert, and recover lost commits with git reflog. With a cheat table."
 level: intermediate
 order: 6
 minutes: 14
+published: 2026-11-28
 updated: 2026-11-28
 ---
 

@@ -1,9 +1,12 @@
 ---
 title: The Gitflow workflow, step by step
 description: Run a full Gitflow cycle (feature, release and hotfix) with plain Git commands and with the git-flow extension.
+seoTitle: "Gitflow Workflow Tutorial: Feature, Release & Hotfix"
+seoDescription: "Run a complete Gitflow cycle (feature, release and hotfix branches) with plain Git commands and the git-flow extension. Copy-paste examples included."
 level: intermediate
 order: 4
 minutes: 18
+published: 2026-11-28
 updated: 2026-11-28
 ---
 

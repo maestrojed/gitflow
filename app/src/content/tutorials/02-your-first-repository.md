@@ -1,9 +1,12 @@
 ---
 title: Your first repository
 description: Create a repository, stage changes, commit, and read the history. The core Git loop in ten minutes.
+seoTitle: "Your First Git Repository: init, add, commit, log"
+seoDescription: "Create a Git repository and learn the core loop: stage changes with git add, save them with git commit, and read history with git log. Beginner friendly."
 level: beginner
 order: 2
 minutes: 10
+published: 2026-11-28
 updated: 2026-11-28
 ---
 

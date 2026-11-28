@@ -5,12 +5,77 @@ import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { site } from '../site.config';
 
-interface Props { title?: string; description?: string; image?: string; }
-const { title, description = 'Learn Gitflow and other Git workflows with clear diagrams, step-by-step tutorials and a printable cheat sheet.', image = '/og-default.png' } = Astro.props;
-const fullTitle = title ? `${title} · GitFlow` : 'GitFlow: Git workflows, explained';
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
+interface Props {
+  /** Page name (used for the H1 and breadcrumbs). Omit on the home page. */
+  title?: string;
+  /** Search-result title. Falls back to `title`. " | GitFlow" is appended when it fits in 60 chars. */
+  metaTitle?: string;
+  /** Search-result snippet, ideally 120–160 characters. */
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  /** 'article' for tutorials and guides. */
+  type?: 'website' | 'article';
+  published?: Date;
+  modified?: Date;
+  /** Extra schema.org objects for this page. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  metaTitle,
+  description = site.description,
+  image = '/og-default.png',
+  imageAlt = 'GitFlow: Git workflows, explained',
+  type = 'website',
+  published,
+  modified,
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
+const SUFFIX = ' | GitFlow';
+const base = metaTitle ?? title;
+const fullTitle = !base
+  ? site.homeTitle
+  : base.includes('GitFlow') || (base + SUFFIX).length > 60 ? base : base + SUFFIX;
+
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
 const gtm = site.googleTagManagerId;
+
+// schema.org: site-wide WebSite + Organization, a breadcrumb trail, plus anything the page passes in.
+const org = {
+  '@type': 'Organization',
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: { '@type': 'ImageObject', url: `${site.url}/gitflow-icon-512.png`, width: 512, height: 512 },
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  url: `${site.url}/`,
+  description: site.description,
+  inLanguage: 'en',
+  publisher: { '@id': `${site.url}/#org` },
+};
+const crumbs: { name: string; url: string }[] = [];
+if (title && path !== '/') {
+  crumbs.push({ name: 'Home', url: `${site.url}/` });
+  if (path.startsWith('/tutorials/') && path !== '/tutorials/') crumbs.push({ name: 'Tutorials', url: `${site.url}/tutorials/` });
+  crumbs.push({ name: title, url: canonical });
+}
+const breadcrumb = crumbs.length > 1 && {
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+};
+const graph = noindex ? [] : [org, website, ...(breadcrumb ? [breadcrumb] : []), ...schema];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -30,19 +95,38 @@ const gtm = site.googleTagManagerId;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex
+      ? <meta name="robots" content="noindex, follow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <meta name="theme-color" content="#0E1525" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="GitFlow" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    {type === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+    {type === 'article' && modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    {graph.length > 0 && <script type="application/ld+json" set:html={jsonLd} />}
     {site.plausibleDomain && <script defer data-domain={site.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
     <slot name="head" />
   </head>

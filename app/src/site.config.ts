@@ -4,6 +4,10 @@ export const site = {
   name: 'GitFlow',
   tagline: 'Git workflows, explained.',
   url: 'https://gitflow.com',
+  // Default <title> and meta description (home page and fallback).
+  homeTitle: 'GitFlow: Git Workflows, Tutorials & Gitflow Cheat Sheet',
+  description:
+    'Learn the Gitflow branching model and other Git workflows with clear diagrams, step-by-step Git tutorials and a free printable Gitflow cheat sheet.',
 
   ads: {
     // 'carbon' | 'ethicalads' | 'none'
@@ -15,6 +19,11 @@ export const site = {
 
   // A single direct sponsor shown site-wide. Leave null for a "Sponsor this site" house ad.
   sponsor: null as null | { name: string; url: string; blurb: string; logo?: string },
+
+  contact: {
+    // Web3Forms public access key (safe to publish; it only allows sending to the owner's inbox).
+    web3formsKey: '604ecfb6-2ab0-436c-828c-394d1747397b',
+  },
 
   newsletter: {
     // Form POST target, e.g. 'https://buttondown.com/api/emails/embed-subscribe/gitflow'

@@ -64,3 +64,19 @@ public/                favicon, icons, OG image, robots.txt
 ```
 
 Brand assets live one level up in `/brand`.
+
+## SEO checklist (built in)
+
+- `<title>` ≤ 60 chars and meta description 120–160 chars on every page. Tutorials set
+  `seoTitle` / `seoDescription` in front matter; other pages pass `metaTitle` / `description`.
+- Canonical URLs (always with a trailing slash), Open Graph and Twitter cards, `max-image-preview:large`.
+- JSON-LD: `Organization` + `WebSite` site-wide, `BreadcrumbList` on inner pages, `TechArticle` on
+  tutorials and guides.
+- `noindex` on 404 and `/contact/thanks/`; both are excluded from the sitemap.
+- `sitemap-index.xml` with `lastmod` (from each tutorial's `updated:`; bump `SITE_UPDATED` in
+  `astro.config.mjs` when you edit other pages).
+- `robots.txt` allows all crawlers, AI crawlers listed explicitly, with Content Signals.
+- `llms.txt`, `llms-full.txt` and `/tutorials/<id>.md` give AI assistants clean Markdown.
+
+When you add a tutorial, give it a `seoTitle` that matches what people actually search for,
+and bump `updated:` whenever you change it.

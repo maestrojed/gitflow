@@ -1,9 +1,12 @@
 ---
 title: Branching and merging
 description: Create branches, switch between them, and merge them back. This is the building block of every Git workflow.
+seoTitle: "Git Branching and Merging Tutorial"
+seoDescription: "Learn to create, switch and merge Git branches, understand fast-forward vs --no-ff merges, and resolve merge conflicts step by step."
 level: beginner
 order: 3
 minutes: 12
+published: 2026-11-28
 updated: 2026-11-28
 ---
 

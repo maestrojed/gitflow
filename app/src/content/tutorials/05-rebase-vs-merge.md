@@ -1,9 +1,12 @@
 ---
 title: Rebase vs merge
 description: Two ways to combine work. What each does to history, when to use which, and the one rule you must never break.
+seoTitle: "Git Rebase vs Merge: Differences and When to Use Each"
+seoDescription: "Git rebase vs merge explained: what each does to your history, when to use which, interactive rebase, and the golden rule of never rebasing shared commits."
 level: intermediate
 order: 5
 minutes: 12
+published: 2026-11-28
 updated: 2026-11-28
 ---
 

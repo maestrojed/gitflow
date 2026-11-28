@@ -1,9 +1,12 @@
 ---
 title: Install and configure Git
 description: Install Git on macOS, Windows or Linux and set the handful of settings every developer should have.
+seoTitle: "How to Install and Configure Git (macOS, Windows, Linux)"
+seoDescription: "Install Git on macOS, Windows or Linux, then set your name, email, default branch and editor. The one-time Git setup every developer needs."
 level: beginner
 order: 1
 minutes: 8
+published: 2026-11-28
 updated: 2026-11-28
 ---
 

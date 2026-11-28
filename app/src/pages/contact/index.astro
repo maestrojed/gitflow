@@ -1,0 +1,110 @@
+---
+import Page from '../../layouts/Page.astro';
+import { site } from '../../site.config';
+const topics = ['General question', 'Correction or feedback', 'Tutorial request', 'Sponsorship / advertising', 'Other'];
+---
+<Page
+  title="Contact"
+  metaTitle="Contact GitFlow"
+  description="Get in touch with GitFlow: report a mistake in a tutorial, request a topic, or ask about sponsorship and advertising on gitflow.com."
+  eyebrow="Contact"
+  lede="Spotted a mistake, want a tutorial on something, or interested in sponsoring? Send a message."
+>
+  <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value={site.contact.web3formsKey} />
+    <input type="hidden" name="subject" value="New message from gitflow.com" />
+    <input type="hidden" name="from_name" value="gitflow.com" />
+    <input type="hidden" name="redirect" value={`${site.url}/contact/thanks/`} />
+    <!-- Honeypot: humans never see or tick this -->
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="row">
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" autocomplete="name" required maxlength="120" />
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="email" required maxlength="200" />
+      </label>
+    </div>
+    <label>
+      <span>Topic</span>
+      <select name="topic" id="topic">
+        {topics.map((t) => <option>{t}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>Message</span>
+      <textarea name="message" rows="7" required maxlength="5000"></textarea>
+    </label>
+    <button class="btn btn-primary" type="submit">Send message</button>
+    <p id="form-status" class="status" role="status" aria-live="polite"></p>
+    <p class="fine">Your message goes to our inbox through <a href="https://web3forms.com/">Web3Forms</a>. We only use your email to reply. See the <a href="/privacy/">privacy policy</a>.</p>
+  </form>
+</Page>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('form-status');
+    var btn = form.querySelector('button[type=submit]');
+
+    // Preselect topic from ?topic=sponsorship etc.
+    var q = new URLSearchParams(location.search).get('topic');
+    if (q) {
+      var sel = document.getElementById('topic');
+      Array.prototype.forEach.call(sel.options, function (o) { if (o.text.toLowerCase().indexOf(q.toLowerCase()) === 0) sel.value = o.text; });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var data = Object.fromEntries(new FormData(form));
+      delete data.redirect; // JS path shows an inline message instead of redirecting
+      btn.disabled = true; btn.textContent = 'Sending…';
+      status.className = 'status'; status.textContent = '';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
+        .then(function (res) {
+          if (res.ok) {
+            form.reset();
+            status.className = 'status ok';
+            status.textContent = "Thanks! Your message was sent. We'll reply by email.";
+            if (window.dataLayer) window.dataLayer.push({ event: 'contact_submit' });
+          } else {
+            throw new Error((res.j && res.j.message) || 'Something went wrong.');
+          }
+        })
+        .catch(function (err) {
+          status.className = 'status err';
+          status.textContent = "Sorry, that didn't send (" + err.message + '). Please try again in a moment.';
+        })
+        .finally(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+    });
+  })();
+</script>
+
+<style>
+  .form { display: grid; gap: 1rem; max-width: 640px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: grid; gap: .35rem; font-weight: 600; font-size: .92rem; }
+  input, select, textarea {
+    font: inherit; font-weight: 400; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: .7rem .85rem; width: 100%;
+  }
+  textarea { resize: vertical; min-height: 9rem; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--flow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--flow) 25%, transparent); }
+  button { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 650; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .hp { position: absolute; left: -9999px; }
+  .status { margin: 0; font-weight: 600; min-height: 1.5em; }
+  .status.ok { color: var(--flow); }
+  .status.err { color: var(--b-hotfix); }
+  .fine { margin: 0; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+</style>

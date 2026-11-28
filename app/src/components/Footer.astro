@@ -9,17 +9,18 @@ const year = new Date().getFullYear();
       <p>Git workflows, explained.</p>
     </div>
     <div>
-      <h4>Learn</h4>
+      <p class="h">Learn</p>
       <a href="/what-is-gitflow/">What is Gitflow?</a>
       <a href="/workflows/">Compare workflows</a>
       <a href="/tutorials/">Tutorials</a>
       <a href="/cheatsheet/">Cheat sheet</a>
     </div>
     <div>
-      <h4>Site</h4>
+      <p class="h">Site</p>
       <a href="/resources/">Resources</a>
       <a href="/sponsor/">Sponsor</a>
       <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/privacy/">Privacy</a>
       <button type="button" class="linklike" onclick="window.gfShowConsent && window.gfShowConsent()">Cookie settings</button>
     </div>
@@ -31,7 +32,7 @@ const year = new Date().getFullYear();
 <style>
   footer { background: var(--ink); color: var(--slate); margin-top: 4rem; padding: 3rem 0 2rem; font-size: .92rem; }
   .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-  h4 { color: var(--paper); margin: 0 0 .6rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+  .h { color: var(--paper); margin: 0 0 .6rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
   .cols a:not(.logo) { display: block; color: var(--slate); text-decoration: none; padding: .15rem 0; }
   .cols a:not(.logo):hover { color: var(--paper); }
   .linklike { display: block; background: none; border: 0; padding: .15rem 0; font: inherit; color: var(--slate); cursor: pointer; text-align: left; }

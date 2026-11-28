@@ -1,9 +1,9 @@
 ---
 import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
-const { title, description, eyebrow, lede } = Astro.props;
+const { title, metaTitle, description, eyebrow, lede, type, published, modified, schema, noindex } = Astro.props;
 ---
-<Base title={title} description={description}>
+<Base {title} {metaTitle} {description} {type} {published} {modified} {schema} {noindex}>
   <div class="page-head">
     <div class="container">
       {eyebrow && <div class="eyebrow">{eyebrow}</div>}
